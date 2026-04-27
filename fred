@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laser Façade | Ravalement Patrimoine</title>
+    <style>
+        :root {
+            --primary: #1a252f;
+            --accent: #00d4ff;
+            --stone: #d7d2cb;
+        }
+        body { font-family: 'Arial', sans-serif; margin: 0; background: #fff; color: #333; }
+        
+        header { background: var(--primary); color: white; padding: 40px 20px; text-align: center; }
+        .tagline { color: var(--accent); font-weight: bold; text-transform: uppercase; }
+
+        .container { max-width: 1000px; margin: auto; padding: 40px 20px; }
+
+        /* --- STYLE DU COMPARATEUR AVANT/APRÈS --- */
+        .comparison-slider {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .image-before, .image-after {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+        .image-after {
+            width: 50%; /* Largeur initiale */
+            border-right: 3px solid var(--accent);
+        }
+        .slider-handle {
+            position: absolute;
+            top: 0; bottom: 0; left: 50%;
+            width: 4px; background: var(--accent);
+            cursor: ew-resize;
+        }
+        /* --- FIN DU STYLE --- */
+
+        .testimonials { background: var(--stone); padding: 50px 0; }
+        .card { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; border-left: 8px solid var(--primary); }
+        
+        .contact-form { background: #eee; padding: 30px; border-radius: 12px; }
+        input, textarea { width: 100%; padding: 12px; margin: 10px 0; box-sizing: border-box; }
+        button { background: var(--primary); color: white; padding: 15px 30px; border: none; cursor: pointer; width: 100%; font-size: 1.1rem; }
+        button:hover { background: var(--accent); color: var(--primary); }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>LASER FAÇADE</h1>
+    <p class="tagline">L'innovation au service des monuments historiques</p>
+</header>
+
+<div class="container">
+    <h2>Démonstration d'efficacité</h2>
+    <p>Faites glisser la barre centrale pour comparer le nettoyage laser sur une pierre de taille Haussmannienne.</p>
+    
+    <div class="comparison-slider" id="slider">
+        <div class="image-before" style="background-image: url('https://via.placeholder.com/1000x500/555/fff?text=AVANT+-+Pierre+Noircie');"></div>
+        <div class="image-after" id="after-img" style="background-image: url('https://via.placeholder.com/1000x500/eee/333?text=APRÈS+-+Nettoyage+Laser');"></div>
+        <div class="slider-handle" id="handle"></div>
+    </div>
+</div>
+
+<section class="testimonials">
+    <div class="container">
+        <h2>Expertise Reconnue</h2>
+        <div class="card">
+            <p>"La technologie laser a permis de préserver les modénatures délicates de notre façade classée sans aucune érosion."</p>
+            <strong>— Architecte des Bâtiments de France / Mairie de Secteur</strong>
+        </div>
+        <div class="card">
+            <p>"Chantier silencieux et sans poussière, un atout majeur pour nos résidents en milieu urbain dense."</p>
+            <strong>— Cabinet de Gestion Immobilière (Syndic)</strong>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <h2>Demande d'étude technique</h2>
+    <div class="contact-form">
+        <form>
+            <input type="text" placeholder="Nom de la Copropriété ou Institution" required>
+            <input type="email" placeholder="Email de contact" required>
+            <textarea rows="6" placeholder="Détails du projet (Haussmannien, Bâtiment classé, etc.)"></textarea>
+            <button type="submit">Envoyer aux experts Laser Façade</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Script pour faire bouger le curseur
+    const slider = document.getElementById('slider');
+    const afterImg = document.getElementById('after-img');
+    const handle = document.getElementById('handle');
+
+    slider.addEventListener('mousemove', (e) => {
+        let rect = slider.getBoundingClientRect();
+        let x = e.clientX - rect.left;
+        let position = (x / rect.width) * 100;
+        
+        if (position >= 0 && position <= 100) {
+            afterImg.style.width = position + "%";
+            handle.style.left = position + "%";
+        }
+    });
+</script>
+
+</body>
+</html>
